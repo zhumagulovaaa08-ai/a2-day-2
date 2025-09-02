@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Mixlass - Questions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 768px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background-color: #f97316;
+            color: #fff;
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-left: 0.5rem;
+            border-left: 4px solid #f97316;
+        }
+        .task-container {
+            margin-bottom: 2rem;
+        }
+        .question-group {
+            background-color: #fafafa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .question-number {
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        .question-text {
+            display: flex;
+            align-items: center;
+        }
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+        .input-group input[type="radio"] {
+            display: none;
+        }
+        .input-group label {
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .input-group input[type="radio"]:checked + label {
+            background-color: #f97316;
+            color: #fff;
+            border-color: #f97316;
+        }
+        .fill-in-blank {
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            outline: none;
+            width: 150px;
+        }
+        .fill-in-blank:focus {
+            border-color: #f97316;
+        }
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .button {
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            color: #fff;
+            border-radius: 0.75rem;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .check-button {
+            background-color: #f97316;
+        }
+        .check-button:hover {
+            background-color: #e56613;
+        }
+        .reset-button {
+            background-color: #6b7280;
+        }
+        .reset-button:hover {
+            background-color: #4b5563;
+        }
+        .feedback-correct {
+            font-weight: 600;
+            color: #10b981;
+            margin-left: 1rem;
+        }
+        .feedback-incorrect {
+            font-weight: 600;
+            color: #ef4444;
+            margin-left: 1rem;
+        }
+        .explanation {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-top: 0.5rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid #ef4444;
+            display: none;
+        }
+        .question-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        .correct-answer-text {
+             font-weight: bold;
+             color: #10b981;
+             margin-left: 5px;
+        }
+        .fill-in-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4">
+
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">English with Mixlass</h1>
+            <p class="text-sm md:text-base">LEARN. SHARE. CONNECT.</p>
+        </div>
+
+        <div class="task-container">
+            <h2 class="section-title">GRAMMAR: questions</h2>
+            <div class="question-group">
+                <p><strong>3A</strong> Choose the correct word or phrase to complete the sentences.</p>
+                <div class="space-y-4 mt-4">
+                    <!-- Question 1 -->
+                    <div class="question-item">
+                        <span class="question-number">1</span>
+                        <div class="question-text flex-grow">
+                            <span class="mr-2">... drink do you want — water or juice?</span>
+                        </div>
+                        <div class="input-group">
+                            <input type="radio" id="q1_a" name="q1" value="A">
+                            <label for="q1_a">a. What kind</label>
+                            <input type="radio" id="q1_b" name="q1" value="B">
+                            <label for="q1_b">b. Which</label>
+                            <input type="radio" id="q1_c" name="q1" value="C">
+                            <label for="q1_c">c. How much</label>
+                        </div>
+                        <span id="feedback_q1"></span>
+                        <div class="explanation"></div> <!-- Added this element to fix the error -->
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="question-item">
+                        <span class="question-number">2</span>
+                        <div class="question-text flex-grow">
+                             <span class="mr-2">... is our first meeting this morning?</span>
+                        </div>
+                        <div class="input-group">
+                            <input type="radio" id="q2_a" name="q2" value="A">
+                            <label for="q2_a">a. When</label>
+                            <input type="radio" id="q2_b" name="q2" value="B">
+                            <label for="q2_b">b. Who</label>
+                            <input type="radio" id="q2_c" name="q2" value="C">
+                            <label for="q2_c">c. Why</label>
+                        </div>
+                        <span id="feedback_q2"></span>
+                        <div class="explanation"></div> <!-- Added this element to fix the error -->
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="question-item">
+                        <span class="question-number">3</span>
+                        <div class="question-text flex-grow">
+                            <span class="mr-2">... that man over there?</span>
+                        </div>
+                        <div class="input-group">
+                            <input type="radio" id="q3_a" name="q3" value="A">
+                            <label for="q3_a">a. does</label>
+                            <input type="radio" id="q3_b" name="q3" value="B">
+                            <label for="q3_b">b. is</label>
+                            <input type="radio" id="q3_c" name="q3" value="C">
+                            <label for="q3_c">c. do</label>
+                        </div>
+                        <span id="feedback_q3"></span>
+                        <div class="explanation"></div> <!-- Added this element to fix the error -->
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="question-item">
+                        <span class="question-number">4</span>
+                        <div class="question-text flex-grow">
+                            <span class="mr-2">... do you do in your free time?</span>
+                        </div>
+                        <div class="input-group">
+                            <input type="radio" id="q4_a" name="q4" value="A">
+                            <label for="q4_a">a. How</label>
+                            <input type="radio" id="q4_b" name="q4" value="B">
+                            <label for="q4_b">b. What</label>
+                            <input type="radio" id="q4_c" name="q4" value="C">
+                            <label for="q4_c">c. Which sort</label>
+                        </div>
+                        <span id="feedback_q4"></span>
+                        <div class="explanation"></div> <!-- Added this element to fix the error -->
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="question-item">
+                        <span class="question-number">5</span>
+                        <div class="question-text flex-grow">
+                            <span class="mr-2">... you live here?</span>
+                        </div>
+                        <div class="input-group">
+                            <input type="radio" id="q5_a" name="q5" value="A">
+                            <label for="q5_a">a. Are</label>
+                            <input type="radio" id="q5_b" name="q5" value="B">
+                            <label for="q5_b">b. Is</label>
+                            <input type="radio" id="q5_c" name="q5" value="C">
+                            <label for="q5_c">c. Do</label>
+                        </div>
+                        <span id="feedback_q5"></span>
+                        <div class="explanation"></div> <!-- Added this element to fix the error -->
+                    </div>
+
+                    <!-- Question 6 -->
+                    <div class="question-item">
+                        <span class="question-number">6</span>
+                        <div class="question-text flex-grow">
+                            <span class="mr-2">... do you travel to college?</span>
+                        </div>
+                        <div class="input-group">
+                            <input type="radio" id="q6_a" name="q6" value="A">
+                            <label for="q6_a">a. How many</label>
+                            <input type="radio" id="q6_b" name="q6" value="B">
+                            <label for="q6_b">b. How much</label>
+                            <input type="radio" id="q6_c" name="q6" value="C">
+                            <label for="q6_c">c. How far</label>
+                        </div>
+                        <span id="feedback_q6"></span>
+                        <div class="explanation"></div> <!-- Added this element to fix the error -->
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Complete each question with one word.</h2>
+            <div class="question-group">
+                <p><strong>3B</strong> Complete each question with one word.</p>
+                <div class="fill-in-container mt-4">
+                    <!-- Question 1 -->
+                    <div class="question-item">
+                        <span class="question-number">1</span>
+                        <p class="mr-2">A: <input type="text" id="q7" class="fill-in-blank"> do you play football?</p>
+                        <span id="feedback_q7"></span>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="question-item">
+                        <span class="question-number">2</span>
+                        <p class="mr-2">A: When is your birthday?</p>
+                        <p class="mr-2">B: It's on the 12th July.</p>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="question-item">
+                        <span class="question-number">3</span>
+                        <p class="mr-2">A: What kind of music do you like?</p>
+                        <p class="mr-2">B: I like all kinds.</p>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="question-item">
+                        <span class="question-number">4</span>
+                        <p class="mr-2">A: <input type="text" id="q10" class="fill-in-blank"> do you ride a bike to work?</p>
+                        <p class="mr-2">B: Because it's cheaper than driving.</p>
+                        <span id="feedback_q10"></span>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="question-item">
+                        <span class="question-number">5</span>
+                        <p class="mr-2">A: <input type="text" id="q11" class="fill-in-blank"> you got any sisters?</p>
+                        <p class="mr-2">B: Yes, I've got one.</p>
+                        <span id="feedback_q11"></span>
+                    </div>
+
+                    <!-- Question 6 -->
+                    <div class="question-item">
+                        <span class="question-number">6</span>
+                        <p class="mr-2">A: How many children do you have?</p>
+                        <p class="mr-2">B: I have three — two daughters and a son.</p>
+                    </div>
+
+                    <!-- Question 7 -->
+                    <div class="question-item">
+                        <span class="question-number">7</span>
+                        <p class="mr-2">A: <input type="text" id="q13" class="fill-in-blank"> is your home from here?</p>
+                        <p class="mr-2">B: It's about three kilometres.</p>
+                        <span id="feedback_q13"></span>
+                    </div>
+
+                    <!-- Question 8 -->
+                    <div class="question-item">
+                        <span class="question-number">8</span>
+                        <p class="mr-2">A: <input type="text" id="q14" class="fill-in-blank"> colour do you prefer, blue or green?</p>
+                        <p class="mr-2">B: Green. It makes me think of trees.</p>
+                        <span id="feedback_q14"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <button id="check-btn" class="button check-button">Проверить</button>
+            <button id="reset-btn" class="button reset-button">Сбросить</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = {
+            '3A': {
+                'q1': {
+                    answer: 'B',
+                    explanation: 'Правильный ответ — B ("Which"), так как вопрос предлагает выбор между конкретными вариантами ("water or juice").'
+                },
+                'q2': {
+                    answer: 'A',
+                    explanation: 'Правильный ответ — A ("When"), так как вопрос касается времени.'
+                },
+                'q3': {
+                    answer: 'B',
+                    explanation: 'Правильный ответ — B ("is"), так как "that man" — это третье лицо единственного числа. В вопросе порядок слов "is that man".'
+                },
+                'q4': {
+                    answer: 'B',
+                    explanation: 'Правильный ответ — B ("What"), так как вопрос о том, какое занятие или вид деятельности вы выполняете в свободное время.'
+                },
+                'q5': {
+                    answer: 'C',
+                    explanation: 'Правильный ответ — C ("Do"), так как это вспомогательный глагол для Present Simple. Вопрос "Do you live here?".'
+                },
+                'q6': {
+                    answer: 'C',
+                    explanation: 'Правильный ответ — C ("How far"), так как вопрос касается расстояния.'
+                }
+            },
+            '3B': {
+                'q7': {
+                    answer: ['how'],
+                    explanation: 'Ответ — "how", так как вопрос "How do you play football?" относится к манере игры.'
+                },
+                'q10': {
+                    answer: ['why'],
+                    explanation: 'Ответ — "why", так как вопрос "Why do you ride a bike to work?" требует объяснения причины.'
+                },
+                'q11': {
+                    answer: ['have'],
+                    explanation: 'Ответ — "have", так как это часть устойчивого выражения "have you got", означающего "имеешь ли ты".'
+                },
+                'q13': {
+                    answer: ['howfar'],
+                    explanation: 'Ответ — "how far", так как вопрос "How far is your home from here?" касается расстояния.'
+                },
+                'q14': {
+                    answer: ['what'],
+                    explanation: 'Ответ — "what", так как вопрос "What colour do you prefer, blue or green?" относится к конкретному цвету.'
+                }
+            }
+        };
+
+        const normalizeAnswer = (str) => {
+            return str.toLowerCase().replace(/[\s.,?!'’-]/g, '');
+        };
+
+        const checkAnswers = () => {
+            // Check 3A (radio buttons)
+            for (let i = 1; i <= 6; i++) {
+                const questionKey = `q${i}`;
+                const selectedAnswer = document.querySelector(`input[name="${questionKey}"]:checked`);
+                const feedbackElement = document.getElementById(`feedback_${questionKey}`);
+                const correctAnswer = quizData['3A'][questionKey].answer;
+                
+                if (selectedAnswer && selectedAnswer.value === correctAnswer) {
+                    feedbackElement.innerHTML = '✅';
+                    // The nextElementSibling will now correctly point to the explanation div
+                    feedbackElement.nextElementSibling.style.display = 'none';
+                } else {
+                    feedbackElement.innerHTML = '❌';
+                    // The nextElementSibling will now correctly point to the explanation div
+                    feedbackElement.nextElementSibling.textContent = quizData['3A'][questionKey].explanation;
+                    feedbackElement.nextElementSibling.style.display = 'block';
+                }
+            }
+            
+            // Check 3B (fill-in-the-blank)
+            const bQuestions = ['q7', 'q10', 'q11', 'q13', 'q14'];
+            bQuestions.forEach(id => {
+                const inputElement = document.getElementById(id);
+                if (!inputElement) return;
+
+                const feedbackElement = document.getElementById(`feedback_${id}`);
+                const userAnswer = normalizeAnswer(inputElement.value);
+                const correctAnswers = quizData['3B'][id].answer;
+                const explanation = quizData['3B'][id].explanation;
+                
+                if (correctAnswers.includes(userAnswer)) {
+                    feedbackElement.innerHTML = '✅';
+                    feedbackElement.classList.remove('feedback-incorrect');
+                    feedbackElement.classList.add('feedback-correct');
+                } else {
+                    feedbackElement.innerHTML = '❌';
+                    feedbackElement.classList.remove('feedback-correct');
+                    feedbackElement.classList.add('feedback-incorrect');
+                    let explanationElement = feedbackElement.nextElementSibling;
+                    if (!explanationElement || !explanationElement.classList.contains('explanation')) {
+                        explanationElement = document.createElement('div');
+                        explanationElement.className = 'explanation';
+                        feedbackElement.parentNode.insertBefore(explanationElement, feedbackElement.nextSibling);
+                    }
+                    explanationElement.textContent = `Правильный ответ: ${correctAnswers.join(' / ')}. ${explanation}`;
+                    explanationElement.style.display = 'block';
+                }
+            });
+        };
+
+        const resetAnswers = () => {
+            // Reset 3A
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => radio.checked = false);
+            const feedback3A = document.querySelectorAll('#feedback_q1, #feedback_q2, #feedback_q3, #feedback_q4, #feedback_q5, #feedback_q6');
+            feedback3A.forEach(el => el.textContent = '');
+            const explanations3A = document.querySelectorAll('.question-group > .space-y-4 > div > .explanation');
+            explanations3A.forEach(el => el.style.display = 'none');
+            
+            // Reset 3B
+            const fillInBlanks = document.querySelectorAll('.fill-in-blank');
+            fillInBlanks.forEach(input => input.value = '');
+            const feedback3B = document.querySelectorAll('#feedback_q7, #feedback_q10, #feedback_q11, #feedback_q13, #feedback_q14');
+            feedback3B.forEach(el => el.textContent = '');
+            const explanations3B = document.querySelectorAll('.fill-in-container .explanation');
+            explanations3B.forEach(el => el.remove());
+        };
+
+        document.getElementById('check-btn').addEventListener('click', checkAnswers);
+        document.getElementById('reset-btn').addEventListener('click', resetAnswers);
+    </script>
+</body>
+</html>
